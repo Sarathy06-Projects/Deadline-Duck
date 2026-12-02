@@ -1,0 +1,50 @@
+{
+  "name": "deadline-duck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Universal Web & Android application foundation built with Expo, React Native Web, Hono serverless API, Drizzle ORM, and Neon PostgreSQL.",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev:web": "pnpm --filter @app/mobile-web dev:web",
+    "dev:api": "tsx watch --env-file=.env api/_dev.ts",
+    "dev": "concurrently -n api,web -c cyan,magenta \"pnpm dev:api\" \"pnpm dev:web\"",
+    "build:packages": "pnpm --filter @app/shared build && pnpm --filter @app/database build",
+    "build:web": "pnpm build:packages && pnpm --filter @app/mobile-web build:web",
+    "build:android": "pnpm build:packages && pnpm --filter @app/mobile-web build:android",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint .",
+    "typecheck": "pnpm --filter @app/shared typecheck && pnpm --filter @app/database typecheck && pnpm --filter @app/mobile-web typecheck && pnpm exec tsc --noEmit -p tsconfig.api.json",
+    "db:generate": "pnpm --filter @app/database db:generate",
+    "db:migrate": "pnpm --filter @app/database db:migrate",
+    "db:studio": "pnpm --filter @app/database db:studio"
+  },
+  "dependencies": {
+    "@app/database": "workspace:*",
+    "@app/shared": "workspace:*",
+    "@hono/zod-validator": "^0.9.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "drizzle-orm": "^0.45.4",
+    "hash-wasm": "^4.13.0",
+    "hono": "^4.13.23",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@hono/node-server": "^1.19.13",
+    "@types/node": "^22.15.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "dotenv": "^16.5.0",
+    "eslint": "^9.39.4",
+    "globals": "^17.15.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.3",
+    "typescript-eslint": "^8.31.1",
+    "vitest": "^5.1.2"
+  }
+}

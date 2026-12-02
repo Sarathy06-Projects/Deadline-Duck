@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": ["api/**/*.ts", "vitest.config.mts", "eslint.config.mjs"],
+  "exclude": ["node_modules", "**/dist/**", "**/.expo/**"]
+}
